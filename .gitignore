@@ -254,3 +254,7 @@ $RECYCLE.BIN/
 
 .nvmrc
 .tool-versions
+
+# Relatórios de segurança
+*.sarif
+bandit-report.json
