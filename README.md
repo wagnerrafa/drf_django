@@ -231,7 +231,7 @@ fornecido pelo Django que ajuda a automatizar o processo de execução de testes
     from decouple import config
     from split_settings.tools import include as extend_settings
     
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "drf_base_config.settings")
     
     library_path = sysconfig.get_paths()['purelib']
     settings_path = path.join(library_path, 'drf_base_config', 'settings.py')
@@ -451,7 +451,7 @@ As permissões são definidas em uma estrutura JSON que permite configurar permi
     
     from drf_base_config import urls as base_urls
     
-    from config.settings import MEDIA_URL, MEDIA_ROOT
+    from drf_base_config.settings import MEDIA_URL, MEDIA_ROOT
     
     
     urlpatterns = [

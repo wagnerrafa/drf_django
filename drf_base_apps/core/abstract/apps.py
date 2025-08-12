@@ -9,8 +9,6 @@ from django.apps import AppConfig, apps
 from django.contrib import admin
 from django.db import models
 
-# from drf_base_apps.utils import _
-# from drf_base_config.settings import AUTO_REGISTER_MODELS
 from drf_base_apps.utils import _
 from drf_base_config.settings import AUTO_REGISTER_MODELS
 

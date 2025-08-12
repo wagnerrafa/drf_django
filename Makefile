@@ -124,7 +124,7 @@ integrity-local:  ## Testa integridade localmente com variáveis de ambiente (si
 	SECRET_KEY='django-insecure-test-key-for-ci-only' \
 	DEBUG='True' \
 	ALLOWED_HOSTS='localhost,127.0.0.1' \
-	DJANGO_SETTINGS_MODULE='config.settings' \
+	DJANGO_SETTINGS_MODULE='drf_base_config.settings' \
 	ENVIRONMENT='dev' \
 	ENV='dev' \
 	LIST_ALLOWED_HOSTS='localhost,127.0.0.1' \
@@ -181,7 +181,7 @@ integrity-local:  ## Testa integridade localmente com variáveis de ambiente (si
 	NAMU_API_KEY='teste' \
 	EXPO_PUSH_TOKEN='nqNWwMDaOu8lt9r4_dDTGafeOLITQCpuJGqbVjck' \
 	EXPO_PUSH_APP_ID='@comunix/benefits-app' \
-	poetry run python manage.py check --settings=config.settings
+	poetry run python manage.py check --settings=drf_base_config.settings
 	@echo "✅ Verificação básica do Django concluída!"
 	@echo "Executando verificações de código..."
 	poetry run ruff check --select F401 . --config=pyproject.toml || true

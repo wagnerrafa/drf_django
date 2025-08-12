@@ -22,7 +22,7 @@ In summary, Locust's interface allows controlling and monitoring the execution o
 
 import os
 
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "drf_base_config.settings")
 import django
 
 django.setup()
