@@ -21,7 +21,8 @@ cert.key
 log/
 .vscode
 /var
-
+.coverage
+coverage.xml
 
 .DS_Store
 node_modules
