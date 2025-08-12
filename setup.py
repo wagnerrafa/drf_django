@@ -1,9 +1,11 @@
-from setuptools import setup, find_packages
+"""Setup configuration for Comunix Django project."""
 
-with open('requirements.txt', 'r', encoding='utf-8') as file:
+from setuptools import find_packages, setup
+
+with open("requirements.txt", encoding="utf-8") as file:
     requirements = file.read()
 
-requirements = requirements.replace('\ufeff', '')
+requirements = requirements.replace("\ufeff", "")
 
 reqs = [requirement.strip() for requirement in requirements.splitlines() if requirement.strip()]
 release_notes = """
@@ -12,37 +14,37 @@ release_notes = """
 - Primeiro lançamento.
 """
 
-with open('README.md', 'r', encoding='utf-8') as f:
+with open("README.md", encoding="utf-8") as f:
     readme_content = f.read()
 
-long_description = readme_content + '\n\n' + release_notes
+long_description = readme_content + "\n\n" + release_notes
 
 setup(
-    name='comunix_django',
-    version='0.1.2',
-    packages=find_packages() + ['drf_base_apps'],
-    py_modules=['utils'],
+    name="comunix_django",
+    version="0.1.2",
+    packages=[*find_packages(), "drf_base_apps"],
+    py_modules=["utils"],
     package_data={
-        '': ['drf_base_apps/base_django_static/*', 'requirements.txt'],
+        "": ["drf_base_apps/base_django_static/*", "requirements.txt"],
     },
     install_requires=reqs,
     include_package_data=True,
-    license='MIT',
+    license="MIT",
     description="Este é um projeto base em Django voltado para abstrair as camadas de model, view, schemas, admin"
-                " e test. O objetivo principal é fornecer uma estrutura sólida para que desenvolvedores possam"
-                " começar a desenvolver suas aplicações imediatamente, sem se preocupar com a estruturação básica"
-                " do projeto. Contém também swagger para documentação de API e dtt_drf_locust para teste de carga da "
-                "plataforma",
+    " e test. O objetivo principal é fornecer uma estrutura sólida para que desenvolvedores possam"
+    " começar a desenvolver suas aplicações imediatamente, sem se preocupar com a estruturação básica"
+    " do projeto. Contém também swagger para documentação de API e dtt_drf_locust para teste de carga da "
+    "plataforma",
     long_description=long_description,
-    long_description_content_type='text/markdown',
-    author='Wagner Oliveira',
-    author_email='waoliveira@base_django.com',
+    long_description_content_type="text/markdown",
+    author="Wagner Oliveira",
+    author_email="waoliveira@base_django.com",
     classifiers=[
-        'Development Status :: 5 - Production/Stable',
-        'Intended Audience :: Developers',
-        'License :: OSI Approved :: MIT License',
-        'Programming Language :: Python :: 3.11',
-        'Programming Language :: Python :: 3.12',
-        'Programming Language :: Python :: 3.13',
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: MIT License",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
     ],
 )

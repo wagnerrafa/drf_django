@@ -83,5 +83,5 @@ repos:
         name: Run workflows
         entry: make workflows
         language: system
-        stages: [push]
+        stages: [pre-push]
         pass_filenames: false

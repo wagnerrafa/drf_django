@@ -20,11 +20,17 @@ Classes:
 from django.contrib.auth.models import Group
 
 from apps.company.models import Company
-from drf_base_apps.core.abstract.base_tests_django import BaseTestsDjango
-from drf_base_apps.core.abstract.constants import GroupChoices
 from apps.employee.models import Employee
 from apps.shared.utils_test import generate_random_cnpj
-from drf_base_config.settings import GROUP_NAME_CLB, GROUP_NAME_HR, GROUP_NAME_INTEGRATOR, GROUP_NAME_INTRANET, GROUP_NAME_NAMU
+from drf_base_apps.core.abstract.base_tests_django import BaseTestsDjango
+from drf_base_apps.core.abstract.constants import GroupChoices
+from drf_base_config.settings import (
+    GROUP_NAME_CLB,
+    GROUP_NAME_HR,
+    GROUP_NAME_INTEGRATOR,
+    GROUP_NAME_INTRANET,
+    GROUP_NAME_NAMU,
+)
 
 
 class BaseAbstractTest(BaseTestsDjango):

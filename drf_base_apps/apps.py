@@ -21,4 +21,5 @@ class DrfBaseAppsConfig(AppConfig):
 
 
 def utils():
+    """Return utility placeholder value."""
     return None
