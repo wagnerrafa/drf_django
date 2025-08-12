@@ -1,0 +1,93 @@
+[tool.poetry]
+name = "drf_base_apps"
+version = "0.1.52"
+description = "Comunix Project"
+authors = ["Comunix"]
+readme = "README.md"
+packages = [
+    { include = "drf_base_config" },
+    { include = "drf_base_apps" }
+]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+django = ">=5.2,<6.0"
+colorama = ">=0.4.6,<0.5.0"
+coreapi = ">=2.3.3,<3.0.0"
+coreschema = ">=0.0.4,<0.0.5"
+cryptography = ">=44.0.2,<45.0.0"
+dj-config-url = ">=0.1.1,<0.2.0"
+django-cors-headers = ">=4.7.0,<5.0.0"
+django-crum = ">=0.7.9,<0.8.0"
+django-debug-toolbar = ">=5.1.0,<6.0.0"
+django-extensions = ">=4.1,<5.0"
+django-import-export = ">=4.3.7,<5.0.0"
+djangorestframework = ">=3.16.0,<4.0.0"
+drf-api-logger = ">=1.1.19,<2.0.0"
+drf-standardized-errors = ">=0.14.1,<0.15.0"
+drf-yasg = ">=1.21.10,<2.0.0"
+faker = ">=37.1.0,<38.0.0"
+locust = ">=2.36.2,<3.0.0"
+model-bakery = ">=1.20.4,<2.0.0"
+pillow = ">=11.2.1,<12.0.0"
+psycopg2-binary = ">=2.9.10,<3.0.0"
+pyopenssl = ">=25.0.0,<26.0.0"
+python-decouple = ">=3.8,<4.0"
+python-dotenv = ">=1.1.0,<2.0.0"
+requests = ">=2.32.3,<3.0.0"
+unidecode = ">=1.4.0,<2.0.0"
+django-log-viewer = ">=1.1.8,<2.0.0"
+django-csp = ">=4.0,<5.0"
+djangorestframework-simplejwt = ">=5.5.0,<6.0.0"
+split-settings = ">=1.0.0,<2.0.0"
+gunicorn = ">=23.0.0,<24.0.0"
+django-redis = ">=5.4.0,<6.0.0"
+django-storages = ">=1.14.6,<2.0.0"
+boto3 = ">=1.34.0,<2.0.0"
+dalf = "^0.3.0"
+django-colorfield = "^0.14.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.group.dev.dependencies]
+black = "^25.1.0"
+ruff = "^0.11.7"
+bandit = "^1.8.3"
+pipdeptree = "^2.26.1"
+pre-commit = "^4.2.0"
+commitizen = "^3.20.0"
+semgrep = "^1.60.0"
+pytest = "^8.4.1"
+pytest-cov = "^6.2.1"
+pytest-django = "^4.11.1"
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+    "DJ", # django
+    "N",  # pep8-naming
+    "RUF", # ruff-specific rules
+]
+ignore = [
+    "E501",  # line too long (handled by black)
+    "B008",  # do not perform function calls in argument defaults
+    "E402",  # Necessary not top level to setup Django
+]
+
+[tool.ruff.per-file-ignores]
+"migrations/*" = ["DJ001", "DJ003", "DJ006", "DJ008"]
+
+[tool.ruff.isort]
+known-first-party = ["drf_base_apps"]
+known-third-party = ["django", "rest_framework"]
+

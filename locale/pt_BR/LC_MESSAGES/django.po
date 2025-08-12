@@ -1,0 +1,393 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-05-02 15:05-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: drf_base_apps/core/abstract/admin.py:73
+#: drf_base_apps/core/abstract/models.py:21
+#: drf_base_apps/core/abstract/models.py:109
+msgid "Creation date"
+msgstr "Data de criação"
+
+#: drf_base_apps/core/abstract/admin.py:79
+#: drf_base_apps/core/abstract/models.py:22
+msgid "Last update date"
+msgstr "Data da última atualização"
+
+#: drf_base_apps/core/abstract/apps.py:13
+msgid "Abstract User"
+msgstr "Usuário Abstrato"
+
+#: drf_base_apps/core/abstract/models.py:110
+msgid "Changed field"
+msgstr "Campo alterado"
+
+#: drf_base_apps/core/abstract/models.py:111
+msgid "Changed field display"
+msgstr "Exibição do campo alterado"
+
+#: drf_base_apps/core/abstract/models.py:112
+msgid "Current value"
+msgstr "Valor atual"
+
+#: drf_base_apps/core/abstract/models.py:113
+msgid "Previous value"
+msgstr "Valor anterior"
+
+#: drf_base_apps/core/abstract/views.py:580
+msgid "Created at start"
+msgstr "Criado no início"
+
+#: drf_base_apps/core/abstract/views.py:588
+msgid "Created at end"
+msgstr "Criado no final"
+
+#: drf_base_apps/core/abstract/views.py:596
+msgid "Updated at start"
+msgstr "Atualizado no início"
+
+#: drf_base_apps/core/abstract/views.py:604
+msgid "Updated at end"
+msgstr "Atualizado no final"
+
+#: drf_base_apps/core/abstract/views.py:704
+msgid "UUID inválido. O formato deve ser: 123e4567-e89b-12d3-a456-426614174000"
+msgstr "UUID inválido. O formato deve ser: 123e4567-e89b-12d3-a456-426614174000"
+
+#: drf_base_apps/core/abstract/views.py:789
+msgid "Field in invalid format. It must be in the format{}"
+msgstr "Campo em formato inválido. Deve estar no formato {}"
+
+#: drf_base_apps/core/drf_base_user/admin.py:31
+msgid "Personal info"
+msgstr "Informações pessoais"
+
+#: drf_base_apps/core/drf_base_user/admin.py:32
+msgid "Permissions"
+msgstr "Permissões"
+
+#: drf_base_apps/core/drf_base_user/admin.py:35
+msgid "Important dates"
+msgstr "Datas importantes"
+
+#: drf_base_apps/core/drf_base_user/admin.py:36
+#, fuzzy
+#| msgid "Personal info"
+msgid "Additional info"
+msgstr "Informações pessoais"
+
+#: drf_base_apps/core/drf_base_user/apps.py:9
+msgid "BaseUser"
+msgstr "Usuário Base"
+
+#: drf_base_apps/core/drf_base_user/models.py:10
+msgid "Active"
+msgstr "Ativo"
+
+#: drf_base_apps/core/drf_base_user/models.py:11
+msgid "Inactive"
+msgstr "Inativo"
+
+#: drf_base_apps/core/drf_base_user/models.py:12
+msgid "Pending"
+msgstr "Pendente"
+
+#: drf_base_apps/core/drf_base_user/models.py:13
+msgid "Rejected"
+msgstr "Rejeitado"
+
+#: drf_base_apps/core/drf_base_user/models.py:19
+msgid "Login today"
+msgstr "Login hoje"
+
+#: drf_base_apps/core/drf_base_user/models.py:22
+msgid "email address"
+msgstr "endereço de e-mail"
+
+#: drf_base_apps/core/drf_base_user/models.py:24
+msgid "CPF"
+msgstr "CPF"
+
+#: drf_base_apps/core/drf_base_user/models.py:25
+msgid "RG"
+msgstr "RG"
+
+#: drf_base_apps/core/drf_base_user/models.py:26
+msgid "Phone"
+msgstr "Telefone"
+
+#: drf_base_apps/core/drf_base_user/models.py:27
+msgid "Birth Date"
+msgstr "Data de Nascimento"
+
+#: drf_base_apps/core/drf_base_user/models.py:29
+#, fuzzy
+#| msgid "Permission"
+msgid "HAS RH permission"
+msgstr "Tem permissão de RH"
+
+#: drf_base_apps/core/drf_base_user/models.py:30
+#, fuzzy
+#| msgid "Permission"
+msgid "Has CLB permission"
+msgstr "Tem permissão de CLB"
+
+#: drf_base_apps/core/drf_base_user/views.py:43 drf_base_apps/views.py:49
+msgid "base"
+msgstr "base"
+
+#: drf_base_apps/core/drf_base_user/views.py:46
+msgid "Representa o usuário autenticado."
+msgstr "Representa o usuário autenticado."
+
+#: drf_base_apps/core/drf_base_user/views.py:47
+msgid ""
+"Este método manipula requisições GET para a visualização. Ele recupera o "
+"usuário autenticado e serializa o resultado em formato JSON antes de retorná-"
+"lo como\n"
+"             uma resposta HTTP.\n"
+"\n"
+"        Retorna:\n"
+"            JsonResponse: Uma resposta HTTP contendo os dados serializados "
+"do usuário recuperado.\n"
+"        "
+msgstr ""
+"Este método manipula requisições GET para a visualização. Ele recupera o "
+"usuário autenticado e serializa o resultado em formato JSON antes de retorná-"
+"lo como\n"
+"             uma resposta HTTP.\n"
+"\n"
+"        Retorna:\n"
+"            JsonResponse: Uma resposta HTTP contendo os dados serializados "
+"do usuário recuperado.\n"
+"        "
+
+#: drf_base_apps/core/permission/apps.py:9
+msgid "Permission"
+msgstr "Permissão"
+
+#: drf_base_apps/core/permission/views.py:54
+msgid "You do not have permission. Contact admin"
+msgstr "Você não tem permissão. Entre em contato com o administrador"
+
+#: drf_base_apps/core/permission/views.py:65
+msgid "Need to add \"perms: list\" attribute to use CheckPermissions class"
+msgstr ""
+"É necessário adicionar o atributo \"perms: list\" para usar a classe "
+"CheckPermissions"
+
+#: drf_base_apps/models.py:7
+msgid "Description"
+msgstr "Descrição"
+
+#: drf_base_apps/templates/log_viewer.html:3
+#: drf_base_apps/templates/log_viewer.html:11
+#: drf_base_apps/templates/log_viewer.html:41
+msgid "Django Log Viewer"
+msgstr "Visualizador de Logs do Django"
+
+#: drf_base_apps/templates/log_viewer.html:7
+msgid "Home"
+msgstr "Início"
+
+#: drf_base_apps/templates/log_viewer.html:44
+msgid "Download all Log Files"
+msgstr "Baixar todos os arquivos de log"
+
+#: drf_base_apps/templates/log_viewer.html:47
+msgid "Download this Log File"
+msgstr "Baixar este arquivo de log"
+
+#: drf_base_apps/templates/log_viewer.html:53
+msgid "No."
+msgstr "Nº"
+
+#: drf_base_apps/templates/log_viewer.html:54
+msgid "Log entries"
+msgstr "Entradas de log"
+
+#: drf_base_apps/templates/log_viewer.html:59
+#: drf_base_apps/templates/log_viewer.html:70
+msgid "No entries!"
+msgstr "Sem entradas!"
+
+#: drf_base_apps/templates/log_viewer.html:66
+msgid "Log Files"
+msgstr "Arquivos de Log"
+
+#: drf_base_apps/utils.py:100
+msgid "The value {} does not match any valid choice"
+msgstr "O valor {} não corresponde a nenhuma escolha válida"
+
+#: drf_base_apps/views.py:51
+msgid ""
+"Health check endpoint that verifies if the application is running and "
+"responding to requests."
+msgstr "Endpoint de verificação de saúde que verifica se a aplicação está em execução e respondendo a requisições."
+
+#: drf_base_apps/views.py:54
+msgid ""
+"Retrieves the current health status of the application.\n"
+"\n"
+"    This endpoint performs a basic health check and returns a simple status "
+"response.\n"
+"    It can be used by load balancers or monitoring systems to verify the "
+"application's\n"
+"    availability.\n"
+"\n"
+"    Returns:\n"
+"        JsonResponse: A JSON response containing the health status with HTTP "
+"200 OK.\n"
+"    "
+msgstr ""
+"Recupera o status atual de saúde da aplicação.\n"
+"\n"
+"    Este endpoint realiza uma verificação básica de saúde e retorna uma resposta de status simples.\n"
+"    Pode ser usado por balanceadores de carga ou sistemas de monitoramento para verificar a\n"
+"    disponibilidade da aplicação.\n"
+"\n"
+"    Retorna:\n"
+"        JsonResponse: Uma resposta JSON contendo o status de saúde com HTTP 200 OK.\n"
+"    "
+
+#: drf_base_apps/views.py:79
+msgid ""
+"Readiness check endpoint that verifies if the application is ready to handle "
+"requests."
+msgstr "Endpoint de verificação de prontidão que verifica se a aplicação está pronta para lidar com requisições."
+
+#: drf_base_apps/views.py:80
+msgid ""
+"Retrieves the readiness status of the application.\n"
+"\n"
+"        This endpoint performs a comprehensive check of the application's "
+"readiness,\n"
+"        including database connectivity and other critical services.\n"
+"\n"
+"        Returns:\n"
+"            JsonResponse: A JSON response containing the readiness status "
+"with HTTP 200 OK.\n"
+"        "
+msgstr ""
+"Recupera o status de prontidão da aplicação.\n"
+"\n"
+"        Este endpoint realiza uma verificação abrangente da prontidão da aplicação,\n"
+"        incluindo conectividade com o banco de dados e outros serviços críticos.\n"
+"\n"
+"        Retorna:\n"
+"            JsonResponse: Uma resposta JSON contendo o status de prontidão com HTTP 200 OK.\n"
+"        "
+
+#: drf_base_apps/views.py:103
+msgid ""
+"Startup check endpoint that verifies if the application has completed "
+"initialization."
+msgstr "Endpoint de verificação de inicialização que verifica se a aplicação completou o processo de inicialização."
+
+#: drf_base_apps/views.py:104
+msgid ""
+"Retrieves the startup status of the application.\n"
+"\n"
+"        This endpoint checks if the application has completed its "
+"initialization\n"
+"        process and is ready to begin normal operation.\n"
+"\n"
+"        Returns:\n"
+"            JsonResponse: A JSON response containing the startup status with "
+"HTTP 200 OK.\n"
+"        "
+msgstr ""
+"Recupera o status de inicialização da aplicação.\n"
+"\n"
+"        Este endpoint verifica se a aplicação completou seu processo de\n"
+"        inicialização e está pronta para começar a operação normal.\n"
+"\n"
+"        Retorna:\n"
+"            JsonResponse: Uma resposta JSON contendo o status de inicialização com HTTP 200 OK.\n"
+"        "
+
+#: drf_base_config/settings.py:530
+msgid "Português"
+msgstr "Português"
+
+#: drf_base_config/settings.py:531
+msgid "English"
+msgstr "Inglês"
+
+#~ msgid "Represents the entire Health."
+#~ msgstr "Representa a Saúde completa."
+
+#, fuzzy
+#~| msgid ""
+#~| "This method handles GET requests for the view. It retrieves a specific "
+#~| "User and serializes the result into JSON format before returning it as\n"
+#~| "             an HTTP response.\n"
+#~| "\n"
+#~| "    Returns:\n"
+#~| "        JsonResponse: An HTTP response containing the serialized User "
+#~| "data retrieved.\n"
+#~| "    "
+#~ msgid ""
+#~ "This method handles GET requests for the view. It retrieves a specific "
+#~ "Health status and serializes the result into JSON format before returning "
+#~ "it as\n"
+#~ "             an HTTP response.\n"
+#~ "\n"
+#~ "    Returns:\n"
+#~ "        JsonResponse: An HTTP response containing the serialized Health "
+#~ "data retrieved.\n"
+#~ "    "
+#~ msgstr ""
+#~ "Este método processa requisições GET para a visualização. Ele recupera um "
+#~ "Usuário específico e serializa o resultado em formato JSON antes de "
+#~ "retorná-lo como\n"
+#~ "             uma resposta HTTP.\n"
+#~ "\n"
+#~ "    Retorna:\n"
+#~ "        JsonResponse: Uma resposta HTTP contendo os dados do Usuário "
+#~ "serializados recuperados.\n"
+#~ "    "
+
+#~ msgid "Creation username"
+#~ msgstr "Usuário de criação"
+
+#~ msgid "Username of last edit"
+#~ msgstr "Usuário da última edição"
+
+#~ msgid "Represents the entire User."
+#~ msgstr "Representa o Usuário completo."
+
+#~ msgid ""
+#~ "This method handles GET requests for the view. It retrieves a specific "
+#~ "User and serializes the result into JSON format before returning it as\n"
+#~ "             an HTTP response.\n"
+#~ "\n"
+#~ "    Returns:\n"
+#~ "        JsonResponse: An HTTP response containing the serialized User "
+#~ "data retrieved.\n"
+#~ "    "
+#~ msgstr ""
+#~ "Este método processa requisições GET para a visualização. Ele recupera um "
+#~ "Usuário específico e serializa o resultado em formato JSON antes de "
+#~ "retorná-lo como\n"
+#~ "             uma resposta HTTP.\n"
+#~ "\n"
+#~ "    Retorna:\n"
+#~ "        JsonResponse: Uma resposta HTTP contendo os dados do Usuário "
+#~ "serializados recuperados.\n"
+#~ "    "

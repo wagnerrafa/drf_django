@@ -1,0 +1,9 @@
+include requirements.txt
+include README.md
+include README.rst
+include drf_base_apps/base_django_static/*
+include drf_base_apps/templates/*
+include drf_base_config/*
+recursive-include drf_base_apps/base_django_static *
+recursive-include drf_base_apps/templates *
+recursive-include drf_base_config *

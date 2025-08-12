@@ -1,0 +1,6 @@
+APP_NAME = "{{app_name|upper}}"
+from drf_base_apps.core.abstract.constants import URIDefault
+
+class {{app_name|title}}URIs:
+    CLB = f'{URIDefault.CLB}/{{app_name}}/'
+    HR = f'{URIDefault.HR}/{{app_name}}/'
