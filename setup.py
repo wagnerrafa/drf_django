@@ -1,4 +1,4 @@
-"""Setup configuration for Comunix Django project."""
+"""Setup configuration for Site Example Django project."""
 
 from setuptools import find_packages, setup
 
@@ -20,7 +20,7 @@ with open("README.md", encoding="utf-8") as f:
 long_description = readme_content + "\n\n" + release_notes
 
 setup(
-    name="comunix_django",
+    name="site_example_django",
     version="0.1.2",
     packages=[*find_packages(), "drf_base_apps"],
     py_modules=["utils"],
