@@ -50,68 +50,80 @@ else:
 
 # Variable definitions
 
-PROJECT_ROOT = os.path.realpath(os.path.dirname(__file__))
-PROJECT_NAME = os.path.basename(PROJECT_ROOT)
+PROJECT_ROOT = os.path.realpath(os.path.dirname(__file__))  # Caminho absoluto do diretório do projeto
+PROJECT_NAME = os.path.basename(PROJECT_ROOT)  # Nome do diretório do projeto
 
-APP_NAME = config("APP_NAME", default="app", cast=str)
-USE_BASE_NAME = config("USE_BASE_NAME", cast=bool, default=False)
-PUBLIC_SWAGGER = config("PUBLIC_SWAGGER", cast=bool, default=False)
-BASE_DIR_MAIN_APP = Path(__file__).resolve().parent.parent
+APP_NAME = config("APP_NAME", default="app", cast=str)  # Nome da aplicação usado em URLs e configurações
+USE_BASE_NAME = config("USE_BASE_NAME", cast=bool, default=True)  # Se deve usar o nome base da aplicação
+PUBLIC_SWAGGER = config("PUBLIC_SWAGGER", cast=bool, default=False)  # Se a documentação Swagger deve ser pública
+BASE_DIR_MAIN_APP = Path(__file__).resolve().parent.parent  # Diretório base da aplicação principal
 
 if not os.path.exists(Path(__file__).resolve().parent.parent / "drf_base_apps"):
-    BASE_DIR = Path(__file__).resolve().parent.parent
+    BASE_DIR = Path(__file__).resolve().parent.parent  # Diretório base padrão
 else:
-    BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent.parent.parent
+    BASE_DIR = Path(__file__).resolve().parent.parent.parent.parent.parent.parent  # Diretório base para apps base
     MAIN_APP = False
 
-DEBUG = config("DEBUG", default=False, cast=bool)
-PRINT_DEBUG = config("PRINT_DEBUG", default=True, cast=bool)
-ENABLE_DRF = config("ENABLE_DRF", default=True, cast=bool)
-ENABLE_CACHE = config("ENABLE_CACHE", default=False, cast=bool)
-SANDBOX_COMMIT = config("SANDBOX_COMMIT", default=True, cast=bool)
+DEBUG = config("DEBUG", default=False, cast=bool)  # Modo debug do Django
+PRINT_DEBUG = config("PRINT_DEBUG", default=True, cast=bool)  # Se deve imprimir informações de debug
+ENABLE_DRF = config("ENABLE_DRF", default=True, cast=bool)  # Se deve habilitar Django REST Framework
+ENABLE_CACHE = config("ENABLE_CACHE", default=False, cast=bool)  # Se deve habilitar sistema de cache
+SANDBOX_COMMIT = config("SANDBOX_COMMIT", default=True, cast=bool)  # Se deve usar commits sandbox
 
-EXTERNAL_DATABASE = config("EXTERNAL_DATABASE", default=False, cast=bool)
-AUTO_REGISTER_MODELS = config("AUTO_REGISTER_MODELS", default=False, cast=bool)
-CURRENT_VERSION = config("CURRENT_VERSION", default="0.0.1", cast=str)
+EXTERNAL_DATABASE = config("EXTERNAL_DATABASE", default=False, cast=bool)  # Se usa banco de dados externo
+AUTO_REGISTER_MODELS = config(
+    "AUTO_REGISTER_MODELS", default=False, cast=bool
+)  # Se deve registrar modelos automaticamente
+CURRENT_VERSION = config("CURRENT_VERSION", default="0.0.1", cast=str)  # Versão atual da aplicação
 
-TOKEN_TEST = config("TOKEN_TEST", default="", cast=str)  # Token for test execution in controlled environments
-LOGGER_TEST = config(
-    "LOGGER_TEST", default=False, cast=bool
-)  # LOGGER_TEST for test execution in controlled environments
-ENVIRONMENT = config("ENVIRONMENT", default=config("ENV", default="prod", cast=str), cast=str).lower()
+TOKEN_TEST = config("TOKEN_TEST", default="", cast=str)  # Token para execução de testes em ambientes controlados
+LOGGER_TEST = config("LOGGER_TEST", default=False, cast=bool)  # Se deve habilitar logger específico para testes
+ENVIRONMENT = config(
+    "ENVIRONMENT", default=config("ENV", default="prod", cast=str), cast=str
+).lower()  # Ambiente atual (prod/hml/dev)
 
 if ENVIRONMENT not in ["prod", "hml", "dev"]:
     raise ValueError("Invalid ENVIRONMENT. Options is (prod, hml or dev)")
 
-ENV_DEV = ENVIRONMENT == "dev"
-LIST_ALLOWED_HOSTS = config("LIST_ALLOWED_HOSTS", default="", cast=str)
-HOSTS = LIST_ALLOWED_HOSTS.split(",") if LIST_ALLOWED_HOSTS else []
-PASSWD_DEV = config("PASSWD_DEV", cast=str, default="Senha@1234")
-USER_DEV = config("USER_DEV", cast=str, default="dev_user")
-USER_ADM_DEV = config("USER_ADMIN_DEV", cast=str, default="dev_admin")
-FERNET_KEY = config("FERNET_KEY", cast=str, default="ou5SAHd8fIj-gSLGyxPR5q8XraVD-_xlGGOtxpflOUQ=").encode()
+ENV_DEV = ENVIRONMENT == "dev"  # Se está em ambiente de desenvolvimento
+LIST_ALLOWED_HOSTS = config("LIST_ALLOWED_HOSTS", default="", cast=str)  # Lista de hosts permitidos
+HOSTS = LIST_ALLOWED_HOSTS.split(",") if LIST_ALLOWED_HOSTS else []  # Hosts permitidos como lista
+PASSWD_DEV = config("PASSWD_DEV", cast=str, default="Senha@1234")  # Senha padrão para usuário dev
+USER_DEV = config("USER_DEV", cast=str, default="dev_user")  # Usuário padrão para desenvolvimento
+USER_ADM_DEV = config("USER_ADMIN_DEV", cast=str, default="dev_admin")  # Usuário admin padrão para desenvolvimento
+FERNET_KEY = config(
+    "FERNET_KEY", cast=str, default="ou5SAHd8fIj-gSLGyxPR5q8XraVD-_xlGGOtxpflOUQ="
+).encode()  # Chave para criptografia Fernet
 
-API_VERSION = config("API_VERSION", default="v1", cast=str)
+API_VERSION = config("API_VERSION", default="v1", cast=str)  # Versão da API REST
 
-ENABLE_LOGGING_FILE = config("ENABLE_LOGGING_FILE", default=not ENV_DEV, cast=bool)
-LOGGING_FILE_LEVEL = config("LOGGING_FILE_LEVEL", default="INFO", cast=str)
+ENABLE_LOGGING_FILE = config(
+    "ENABLE_LOGGING_FILE", default=not ENV_DEV, cast=bool
+)  # Se deve habilitar logging em arquivo
+LOGGING_FILE_LEVEL = config("LOGGING_FILE_LEVEL", default="INFO", cast=str)  # Nível de logging para arquivo
 
 LOGGING_FILE_HANDLERS = config(
     "LOGGING_FILE_HANDLERS", default="debug,console,critical,info,error,warning,celery", cast=str
-).split(",")
+).split(
+    ","
+)  # Handlers de logging disponíveis
 
-# Paths de urls que o back-end dev mapear, todas as outras irão ser redirecionadas para o front
-PATHS_BACKEND = f"{config('PATHS_BACKEND', cast=str, default='')},api,static,admin,login,media".split(",")
-PATHS_BACKEND = [path for path in PATHS_BACKEND if path]
+# Paths de urls que o back-end deve mapear, todas as outras irão ser redirecionadas para o front
+PATHS_BACKEND = f"{config('PATHS_BACKEND', cast=str, default='')},api,static,admin,login,media,sobre,privacidade,home,{APP_NAME},/".split(
+    ","
+)
+PATHS_BACKEND = [path for path in PATHS_BACKEND if path]  # Lista de caminhos que o backend deve processar
 
-ENABLE_TOKEN = config("ENABLE_TOKEN", default=False, cast=bool)
-ENABLE_PW = config("ENABLE_PW", default=ENV_DEV, cast=bool)
+ENABLE_TOKEN = config("ENABLE_TOKEN", default=False, cast=bool)  # Se deve habilitar autenticação por token
+ENABLE_PW = config("ENABLE_PW", default=ENV_DEV, cast=bool)  # Se deve habilitar autenticação por senha
 # ENABLE_CSRF = config('ENABLE_CSRF', default=True, cast=bool)
-ENABLE_CSRF = True
+ENABLE_CSRF = True  # Se deve habilitar proteção CSRF
 
 # Novas configurações adicionadas
-REQUEST_TIMEOUT = config("REQUEST_TIMEOUT", cast=int, default=30)
-CHECK_HAS_CHANGED_PASSWORD = config("CHECK_HAS_CHANGED_PASSWORD", default=False, cast=bool)
+REQUEST_TIMEOUT = config("REQUEST_TIMEOUT", cast=int, default=30)  # Timeout padrão para requisições HTTP
+CHECK_HAS_CHANGED_PASSWORD = config(
+    "CHECK_HAS_CHANGED_PASSWORD", default=False, cast=bool
+)  # Se deve verificar mudança de senha
 
 # Application definition
 
@@ -199,16 +211,16 @@ DRF_API_LOGGER_SKIP_URL_NAME = [
     # Importação de funcionários (CPF)
     "employee-import-hr",  # CPF no payload
 ]
-DRF_API_LOGGER_SKIP_VIEW_NAME = []  # Não pular nenhuma view
-DRF_API_LOGGER_SKIP_MODEL_NAME = []  # Não pular nenhum modelo
-DRF_API_LOGGER_SKIP_APP_NAME = []  # Não pular nenhum app
+DRF_API_LOGGER_SKIP_VIEW_NAME = []  # Não pular nenhuma view no logging da API
+DRF_API_LOGGER_SKIP_MODEL_NAME = []  # Não pular nenhum modelo no logging da API
+DRF_API_LOGGER_SKIP_APP_NAME = []  # Não pular nenhum app no logging da API
 DRF_API_LOGGER_SKIP_FULL_PATH = [
     "/favicon.ico",
     "/admin/",
-    "/comunix/v1/admin/",
+    f"/{APP_NAME}/v1/admin/",
     "/v1/admin/",
     "/admin/jsi18n/",
-    "/comunix/v1/admin/jsi18n/",
+    f"/{APP_NAME}/v1/admin/jsi18n/",
     "/healthz/livez/",
     "/healthz/readyz/",
     "/healthz/startupz/",
@@ -221,81 +233,84 @@ DRF_API_LOGGER_SKIP_FULL_PATH = [
     "healthz/livez",
     "healthz/readyz",
     "healthz/startupz",
-    "/comunix/healthz/livez/",
-    "/comunix/healthz/readyz/",
-    "/comunix/healthz/startupz/",
-    "/comunix/healthz/livez",
-    "/comunix/healthz/readyz",
-    "/comunix/healthz/startupz",
-]  # Pular caminhos específicos
-DRF_API_LOGGER_SKIP_IP = []  # Não pular nenhum IP
-DRF_API_LOGGER_SKIP_USER = []  # Não pular nenhum usuário
-DRF_API_LOGGER_SKIP_SESSION_KEY = []  # Não pular nenhuma sessão
+    f"/{APP_NAME}/healthz/livez/",
+    f"/{APP_NAME}/healthz/readyz/",
+    f"/{APP_NAME}/healthz/startupz/",
+    f"/{APP_NAME}/healthz/livez",
+    f"/{APP_NAME}/healthz/readyz",
+    f"/{APP_NAME}/healthz/startupz",
+]  # Caminhos específicos que devem ser pulados no logging da API
+DRF_API_LOGGER_SKIP_IP = []  # Não pular nenhum IP no logging da API
+DRF_API_LOGGER_SKIP_USER = []  # Não pular nenhum usuário no logging da API
+DRF_API_LOGGER_SKIP_SESSION_KEY = []  # Não pular nenhuma sessão no logging da API
 
-template = "templates"
+template = "templates"  # Diretório de templates
 
-if "--keepdb" in sys.argv:
-
+if "--keepdb" in sys.argv:  # Se deve manter o banco de dados durante testes
     db_test = {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
-        "MIRROR": "default",
+        "ENGINE": "django.db.backends.sqlite3",  # Engine SQLite para testes
+        "NAME": os.path.join(BASE_DIR, "db.sqlite3"),  # Caminho do banco SQLite
+        "MIRROR": "default",  # Espelha a configuração padrão
     }
 
-elif "pytest" not in sys.argv[0]:
-    db_test = {"MIRROR": "default"}
+elif "pytest" not in sys.argv[0]:  # Se não é pytest
+    db_test = {"MIRROR": "default"}  # Espelha a configuração padrão
 
-else:
-    db_test = {}
+else:  # Se é pytest
+    db_test = {}  # Configuração vazia para pytest
 
 try:
-    has_test_env = "test" in sys.argv[1]
+    has_test_env = "test" in sys.argv[1]  # Verifica se tem argumento de teste
 except IndexError:
     has_test_env = False
 
-TEST_ENV = config("TEST_ENV", cast=bool, default="pytest" in sys.argv[0] or has_test_env)
+TEST_ENV = config(
+    "TEST_ENV", cast=bool, default="pytest" in sys.argv[0] or has_test_env
+)  # Se está em ambiente de teste
 
-if ENV_DEV:
-    SECRET_KEY = config("SECRET_KEY", cast=str, default="{{ secret_key }}")
-    ALLOWED_HOSTS = ["*"]
+if ENV_DEV:  # Configurações para ambiente de desenvolvimento
+    SECRET_KEY = config("SECRET_KEY", cast=str, default="{{ secret_key }}")  # Chave secreta para desenvolvimento
+    ALLOWED_HOSTS = ["*"]  # Permite todos os hosts em desenvolvimento
 
-    if EXTERNAL_DATABASE:
-        DB_URL = config("DATABASE_URL")
-        result = urlparse(DB_URL)
-        engine = result.scheme.split("+")[0]
-        if engine == "mssql":
-            port = result.port
-            user = result.username
-            password = result.password
+    if EXTERNAL_DATABASE:  # Se usa banco de dados externo
+        DB_URL = config("DATABASE_URL")  # URL do banco de dados externo
+        result = urlparse(DB_URL)  # Parse da URL do banco
+        engine = result.scheme.split("+")[0]  # Engine do banco (postgresql, mysql, etc.)
+        if engine == "mssql":  # Configuração específica para SQL Server
+            port = result.port  # Porta do banco
+            user = result.username  # Usuário do banco
+            password = result.password  # Senha do banco
             DATABASES = {
                 "default": {
-                    "ENGINE": "mssql",
-                    "NAME": result.path.strip("/"),
-                    "HOST": result.hostname,
+                    "ENGINE": "mssql",  # Engine SQL Server
+                    "NAME": result.path.strip("/"),  # Nome do banco
+                    "HOST": result.hostname,  # Host do banco
                 }
             }
-            if port:
-                DATABASES["default"]["PORT"] = str(port)
-            if user:
-                DATABASES["default"]["USER"] = user
-            if password:
-                DATABASES["default"]["PASSWORD"] = password
-            SQL_DRIVER_OPTIONS = config("SQL_DRIVER_OPTIONS", cast=str, default="")
-            if SQL_DRIVER_OPTIONS:
+            if port:  # Se tem porta definida
+                DATABASES["default"]["PORT"] = str(port)  # Adiciona porta
+            if user:  # Se tem usuário definido
+                DATABASES["default"]["USER"] = user  # Adiciona usuário
+            if password:  # Se tem senha definida
+                DATABASES["default"]["PASSWORD"] = password  # Adiciona senha
+            SQL_DRIVER_OPTIONS = config("SQL_DRIVER_OPTIONS", cast=str, default="")  # Opções do driver SQL
+            if SQL_DRIVER_OPTIONS:  # Se tem opções de driver
                 DATABASES["default"]["OPTIONS"] = {
-                    "driver": SQL_DRIVER_OPTIONS,
+                    "driver": SQL_DRIVER_OPTIONS,  # Define o driver
                 }
-        else:
-            DATABASES = {"default": config("DATABASE_URL", cast=db_parse)}
-    else:
-        DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": os.path.join(BASE_DIR, "db.sqlite3")}}
-else:
-    ALLOWED_HOSTS = HOSTS
-    SECRET_KEY = config("SECRET_KEY", cast=str, default=get_random_secret_key())
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
-    SECURE_BROWSER_XSS_FILTER = True
-    SECURE_CONTENT_TYPE_NOSNIFF = True
+        else:  # Para outros bancos (PostgreSQL, MySQL, etc.)
+            DATABASES = {"default": config("DATABASE_URL", cast=db_parse)}  # Usa parser padrão
+    else:  # Se usa banco local
+        DATABASES = {
+            "default": {"ENGINE": "django.db.backends.sqlite3", "NAME": os.path.join(BASE_DIR, "db.sqlite3")}
+        }  # SQLite local
+else:  # Configurações para ambiente de produção/homologação
+    ALLOWED_HOSTS = HOSTS  # Lista de hosts permitidos
+    SECRET_KEY = config("SECRET_KEY", cast=str, default=get_random_secret_key())  # Chave secreta aleatória
+    SESSION_COOKIE_SECURE = True  # Cookies de sessão seguros (HTTPS)
+    CSRF_COOKIE_SECURE = True  # Cookies CSRF seguros (HTTPS)
+    SECURE_BROWSER_XSS_FILTER = True  # Filtro XSS do navegador
+    SECURE_CONTENT_TYPE_NOSNIFF = True  # Previne sniffing de tipo de conteúdo
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
     SECURE_HSTS_SECONDS = 31536000
@@ -611,92 +626,100 @@ TEMPLATE_CONTEXT_PROCESSORS = ("django.template.context_processors.i18n",)
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-if USE_BASE_NAME:
-    BASE_URL = f"{APP_NAME}/{API_VERSION}/"  # Current version
-    BASE_API_URL = f"{APP_NAME}/api/{API_VERSION}/"  # Current version
-    STATIC_URL = f"{APP_NAME}/{STATIC_NAME}/"
-    MEDIA_URL = f"{APP_NAME}/media/"
-    LOGIN_URL = f"{APP_NAME}/login/"
-    LOGOUT_URL = f"{APP_NAME}/logout/"
-else:
-    FORCE_SCRIPT_NAME = f"/{APP_NAME}/"
-    API_BASE_PATH = "/benefits/"  # Subpath base para todas as chamadas da API
-    BASE_URL = f"{API_VERSION}/"  # Current version
-    BASE_API_URL = f"api/{API_VERSION}/"  # Current version
-    STATIC_URL = f"{STATIC_NAME}/"
-    MEDIA_URL = "media/"
-    LOGIN_URL = "login/"
-    LOGOUT_URL = "logout/"
+if USE_BASE_NAME:  # Se deve usar o nome base da aplicação nas URLs
+    BASE_URL = f"{APP_NAME}/{API_VERSION}/"  # URL base da aplicação com versão
+    BASE_API_URL = f"{APP_NAME}/api/{API_VERSION}/"  # URL base da API com versão
+    STATIC_URL = f"{APP_NAME}/{STATIC_NAME}/"  # URL para arquivos estáticos
+    MEDIA_URL = f"{APP_NAME}/media/"  # URL para arquivos de mídia
+    LOGIN_URL = f"{APP_NAME}/login/"  # URL de login
+    LOGOUT_URL = f"{APP_NAME}/logout/"  # URL de logout
+else:  # Se não usar nome base
+    FORCE_SCRIPT_NAME = f"/{APP_NAME}/"  # Força nome do script na URL
+    API_BASE_PATH = f"/{APP_NAME}/"  # Subpath base para todas as chamadas da API
+    BASE_URL = f"{API_VERSION}/"  # URL base sem nome da aplicação
+    BASE_API_URL = f"api/{API_VERSION}/"  # URL base da API sem nome da aplicação
+    STATIC_URL = f"{STATIC_NAME}/"  # URL para arquivos estáticos
+    MEDIA_URL = "media/"  # URL para arquivos de mídia
+    LOGIN_URL = "login/"  # URL de login
+    LOGOUT_URL = "logout/"  # URL de logout
 
-if ENV_DEV:
-    LOGOUT_REDIRECT_URL = f"/{APP_NAME}/api/{API_VERSION}/docs/swagger/"
-    LOGIN_REDIRECT_URL = f"/{APP_NAME}/api/{API_VERSION}/docs/swagger/"
-else:
-    LOGOUT_REDIRECT_URL = f"/{APP_NAME}/"
-    LOGIN_REDIRECT_URL = f"/{APP_NAME}/"
+if ENV_DEV:  # URLs de redirecionamento para desenvolvimento
+    LOGOUT_REDIRECT_URL = f"/{APP_NAME}/api/{API_VERSION}/docs/swagger/"  # Redireciona para Swagger após logout
+    LOGIN_REDIRECT_URL = f"/{APP_NAME}/api/{API_VERSION}/docs/swagger/"  # Redireciona para Swagger após login
+else:  # URLs de redirecionamento para produção
+    LOGOUT_REDIRECT_URL = f"/{APP_NAME}/"  # Redireciona para home após logout
+    LOGIN_REDIRECT_URL = f"/{APP_NAME}/"  # Redireciona para home após login
 
-ASGI_APPLICATION = f"{PROJECT_NAME}.asgi.application"
+ASGI_APPLICATION = f"{PROJECT_NAME}.asgi.application"  # Aplicação ASGI
 
-SWAGGER_URL = f"/{BASE_API_URL}docs/redoc/"
+SWAGGER_URL = f"/{BASE_API_URL}docs/redoc/"  # URL da documentação Swagger/ReDoc
 
 DEFAULT_AUTHENTICATION_CLASSES = [
-    "rest_framework.authentication.SessionAuthentication",
+    "rest_framework.authentication.SessionAuthentication",  # Autenticação por sessão padrão
 ]
 
-if ENABLE_TOKEN:
-    INSTALLED_APPS.append("rest_framework_simplejwt")
-    DEFAULT_AUTHENTICATION_CLASSES.append("rest_framework_simplejwt.authentication.JWTAuthentication")
+if ENABLE_TOKEN:  # Se autenticação por token está habilitada
+    INSTALLED_APPS.append("rest_framework_simplejwt")  # Adiciona app JWT
+    DEFAULT_AUTHENTICATION_CLASSES.append(
+        "rest_framework_simplejwt.authentication.JWTAuthentication"
+    )  # Adiciona autenticação JWT
 
-    MIDDLEWARE.append("corsheaders.middleware.CorsMiddleware")
-    INSTALLED_APPS.append("corsheaders")
-    CORS_ALLOWED_ORIGINS = ["http://localhost:8080", "https://0.0.0.0:5173", "https://localhost:5173"]
-    CORS_ALLOW_ALL_ORIGINS = True
-    CORS_ALLOW_CREDENTIALS = True
+    MIDDLEWARE.append("corsheaders.middleware.CorsMiddleware")  # Adiciona middleware CORS
+    INSTALLED_APPS.append("corsheaders")  # Adiciona app CORS
+    CORS_ALLOWED_ORIGINS = [
+        "http://localhost:8080",
+        "https://0.0.0.0:5173",
+        "https://localhost:5173",
+    ]  # Origens permitidas para CORS
+    CORS_ALLOW_ALL_ORIGINS = True  # Permite todas as origens para CORS
+    CORS_ALLOW_CREDENTIALS = True  # Permite credenciais no CORS
 
 REST_FRAMEWORK = {
     # Setting Global permissions, to require authentication
     "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.IsAuthenticated",
-        "drf_base_apps.core.permission.views.CheckHasPermission",
+        "rest_framework.permissions.IsAuthenticated",  # Permissão padrão: usuário autenticado
+        "drf_base_apps.core.permission.views.CheckHasPermission",  # Verificação customizada de permissões
     ],
     "DEFAULT_THROTTLE_CLASSES": [
-        "rest_framework.throttling.ScopedRateThrottle",
+        "rest_framework.throttling.ScopedRateThrottle",  # Throttling por escopo
     ],
-    "DEFAULT_AUTHENTICATION_CLASSES": DEFAULT_AUTHENTICATION_CLASSES,
+    "DEFAULT_AUTHENTICATION_CLASSES": DEFAULT_AUTHENTICATION_CLASSES,  # Classes de autenticação padrão
     "TEST_REQUEST_RENDERER_CLASSES": [
-        "rest_framework.renderers.MultiPartRenderer",
-        "rest_framework.renderers.JSONRenderer",
-        "rest_framework.renderers.TemplateHTMLRenderer",
+        "rest_framework.renderers.MultiPartRenderer",  # Renderer para testes multipart
+        "rest_framework.renderers.JSONRenderer",  # Renderer para testes JSON
+        "rest_framework.renderers.TemplateHTMLRenderer",  # Renderer para testes HTML
     ],
     "DEFAULT_RENDERER_CLASSES": (
-        "rest_framework.renderers.JSONRenderer",
-        "rest_framework.renderers.BrowsableAPIRenderer",
+        "rest_framework.renderers.JSONRenderer",  # Renderer padrão JSON
+        "rest_framework.renderers.BrowsableAPIRenderer",  # Renderer para navegador
     ),
-    "PAGE_SIZE": 30,
-    "EXCEPTION_HANDLER": "drf_base_apps.exception.exception_handler",
+    "PAGE_SIZE": 30,  # Tamanho padrão da página na paginação
+    "EXCEPTION_HANDLER": "drf_base_apps.exception.exception_handler",  # Handler customizado de exceções
 }
 
-if ENABLE_DRF:  # Alter output errors in REST API
-    INSTALLED_APPS.append("drf_standardized_errors")
-    REST_FRAMEWORK["EXCEPTION_HANDLER"] = "drf_base_apps.drf_exception.drf_standardized_handler"
-    DRF_STANDARDIZED_ERRORS = {"ENABLE_IN_DEBUG_FOR_UNHANDLED_EXCEPTIONS": True}
+if ENABLE_DRF:  # Se DRF está habilitado
+    INSTALLED_APPS.append("drf_standardized_errors")  # Adiciona app para erros padronizados
+    REST_FRAMEWORK["EXCEPTION_HANDLER"] = (
+        "drf_base_apps.drf_exception.drf_standardized_handler"  # Handler padronizado de exceções
+    )
+    DRF_STANDARDIZED_ERRORS = {"ENABLE_IN_DEBUG_FOR_UNHANDLED_EXCEPTIONS": True}  # Habilita erros padronizados em debug
 
 # Configurações do JWT
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": datetime.timedelta(minutes=60),
-    "REFRESH_TOKEN_LIFETIME": datetime.timedelta(days=1),
-    "ROTATE_REFRESH_TOKENS": False,
-    "BLACKLIST_AFTER_ROTATION": True,
-    "UPDATE_LAST_LOGIN": False,
-    "ALGORITHM": "HS256",
-    "SIGNING_KEY": SECRET_KEY,
-    "VERIFYING_KEY": None,
-    "AUDIENCE": None,
-    "ISSUER": None,
-    "AUTH_HEADER_TYPES": ("Bearer",),
-    "AUTH_HEADER_NAME": "HTTP_AUTHORIZATION",
-    "USER_ID_FIELD": "id",
-    "USER_ID_CLAIM": "user_id",
+    "ACCESS_TOKEN_LIFETIME": datetime.timedelta(minutes=60),  # Tempo de vida do token de acesso (60 min)
+    "REFRESH_TOKEN_LIFETIME": datetime.timedelta(days=1),  # Tempo de vida do token de refresh (1 dia)
+    "ROTATE_REFRESH_TOKENS": False,  # Não rotaciona tokens de refresh automaticamente
+    "BLACKLIST_AFTER_ROTATION": True,  # Adiciona tokens antigos à blacklist após rotação
+    "UPDATE_LAST_LOGIN": False,  # Não atualiza último login automaticamente
+    "ALGORITHM": "HS256",  # Algoritmo de assinatura (HMAC SHA256)
+    "SIGNING_KEY": SECRET_KEY,  # Chave para assinar tokens
+    "VERIFYING_KEY": None,  # Chave para verificar tokens (None = usa SIGNING_KEY)
+    "AUDIENCE": None,  # Audiência do token (None = não verifica)
+    "ISSUER": None,  # Emissor do token (None = não verifica)
+    "AUTH_HEADER_TYPES": ("Bearer",),  # Tipos de header de autorização
+    "AUTH_HEADER_NAME": "HTTP_AUTHORIZATION",  # Nome do header de autorização
+    "USER_ID_FIELD": "id",  # Campo do usuário para identificar
+    "USER_ID_CLAIM": "user_id",  # Claim JWT para ID do usuário
     "USER_AUTHENTICATION_RULE": "rest_framework_simplejwt.authentication.default_user_authentication_rule",
     "AUTH_TOKEN_CLASSES": ("rest_framework_simplejwt.tokens.AccessToken",),
     "TOKEN_TYPE_CLAIM": "token_type",
@@ -765,11 +788,6 @@ else:
                 "BACKEND": "django.core.cache.backends.dummy.DummyCache",
             }
         }
-
-NAMU_GROUP_NAME = "NAMU"
-BENEFITS_GROUP_NAME = "BENEFITS"
-TICKETS_GROUP_NAME = "TICKETS"
-POINT_GROUP_NAME = "POINT"
 
 # Custom Test Runner
 TEST_RUNNER = "drf_base_apps.test_runner.CustomTestRunner"

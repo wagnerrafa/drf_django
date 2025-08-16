@@ -7,12 +7,14 @@ from django.shortcuts import redirect, render
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.generic import TemplateView
 
-from drf_base_config.settings import LOGOUT_REDIRECT_URL
+from drf_base_config.settings import APP_NAME, CURRENT_VERSION, LOGOUT_REDIRECT_URL
 
 
 @ensure_csrf_cookie
 def frontend_index(request, *args, **kwargs):
     """Renderiza a página inicial do frontend."""
+    if request.path == "/":
+        return redirect("home")
     return render(
         request,
         template_name="index.html",
@@ -40,3 +42,26 @@ class CustomTemplateView(AdminRequiredMixin, TemplateView):
     """Template view customizada que requer privilégios de administrador."""
 
     pass
+
+
+def sobre_base_django(request):
+    """Renderiza a página Sobre a BaseDjango."""
+    return render(
+        request,
+        template_name="sobre_base_django.html",
+        context={"app_name": APP_NAME, "current_version": CURRENT_VERSION},
+    )
+
+
+def privacidade(request):
+    """Renderiza a página de Privacidade."""
+    return render(
+        request, template_name="privacidade.html", context={"app_name": APP_NAME, "current_version": CURRENT_VERSION}
+    )
+
+
+def home(request):
+    """Renderiza a página home sobre o projeto."""
+    return render(
+        request, template_name="home.html", context={"app_name": APP_NAME, "current_version": CURRENT_VERSION}
+    )

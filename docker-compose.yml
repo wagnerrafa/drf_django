@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: comunix-benefits
+      POSTGRES_DB: site-example
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:

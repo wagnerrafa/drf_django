@@ -47,10 +47,10 @@ jobs:
       - name: Create .env environment file
         run: |
           cat > .env << EOF
-          APP_NAME=comunix
+          APP_NAME=site-example
           DEBUG=False
           ENABLE_DRF=True
-          EXTERNAL_DATABASE=False
+          EXTERNAL_DATABASE=True
           ENVIRONMENT=prod
           ENV=prod
           LIST_ALLOWED_HOSTS=localhost,127.0.0.1
@@ -342,17 +342,18 @@ EOF
             echo "✓ No obvious XSS patterns found"
           fi
 
-      - name: Upload Bandit results to GitHub Code Scanning
-        uses: github/codeql-action/upload-sarif@v3
-        if: always()
-        with:
-          sarif_file: bandit-report.sarif
+      # Upload dos resultados desativado
+      # - name: Upload Bandit results to GitHub Code Scanning
+      #   uses: github/codeql-action/upload-sarif@v3
+      #   if: always()
+      #   with:
+      #     sarif_file: bandit-report.sarif
 
-      - name: Upload Semgrep results to GitHub Code Scanning
-        uses: github/codeql-action/upload-sarif@v3
-        if: always()
-        with:
-          sarif_file: semgrep-report.sarif
+      # - name: Upload Semgrep results to GitHub Code Scanning
+      #   uses: github/codeql-action/upload-sarif@v3
+      #   if: always()
+      #   with:
+      #     sarif_file: semgrep-report.sarif
 
       - name: Upload security reports
         uses: actions/upload-artifact@v4
