@@ -1,4 +1,4 @@
-"""Setup configuration for Comunix Django project."""
+"""Setup configuration for Site Example Django project."""
 
 from setuptools import find_packages, setup
 

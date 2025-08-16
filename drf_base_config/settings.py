@@ -71,14 +71,16 @@ ENABLE_CACHE = config("ENABLE_CACHE", default=False, cast=bool)  # Se deve habil
 SANDBOX_COMMIT = config("SANDBOX_COMMIT", default=True, cast=bool)  # Se deve usar commits sandbox
 
 EXTERNAL_DATABASE = config("EXTERNAL_DATABASE", default=False, cast=bool)  # Se usa banco de dados externo
-AUTO_REGISTER_MODELS = config("AUTO_REGISTER_MODELS", default=False, cast=bool)  # Se deve registrar modelos automaticamente
+AUTO_REGISTER_MODELS = config(
+    "AUTO_REGISTER_MODELS", default=False, cast=bool
+)  # Se deve registrar modelos automaticamente
 CURRENT_VERSION = config("CURRENT_VERSION", default="0.0.1", cast=str)  # Versão atual da aplicação
 
 TOKEN_TEST = config("TOKEN_TEST", default="", cast=str)  # Token para execução de testes em ambientes controlados
-LOGGER_TEST = config(
-    "LOGGER_TEST", default=False, cast=bool
-)  # Se deve habilitar logger específico para testes
-ENVIRONMENT = config("ENVIRONMENT", default=config("ENV", default="prod", cast=str), cast=str).lower()  # Ambiente atual (prod/hml/dev)
+LOGGER_TEST = config("LOGGER_TEST", default=False, cast=bool)  # Se deve habilitar logger específico para testes
+ENVIRONMENT = config(
+    "ENVIRONMENT", default=config("ENV", default="prod", cast=str), cast=str
+).lower()  # Ambiente atual (prod/hml/dev)
 
 if ENVIRONMENT not in ["prod", "hml", "dev"]:
     raise ValueError("Invalid ENVIRONMENT. Options is (prod, hml or dev)")
@@ -89,16 +91,22 @@ HOSTS = LIST_ALLOWED_HOSTS.split(",") if LIST_ALLOWED_HOSTS else []  # Hosts per
 PASSWD_DEV = config("PASSWD_DEV", cast=str, default="Senha@1234")  # Senha padrão para usuário dev
 USER_DEV = config("USER_DEV", cast=str, default="dev_user")  # Usuário padrão para desenvolvimento
 USER_ADM_DEV = config("USER_ADMIN_DEV", cast=str, default="dev_admin")  # Usuário admin padrão para desenvolvimento
-FERNET_KEY = config("FERNET_KEY", cast=str, default="ou5SAHd8fIj-gSLGyxPR5q8XraVD-_xlGGOtxpflOUQ=").encode()  # Chave para criptografia Fernet
+FERNET_KEY = config(
+    "FERNET_KEY", cast=str, default="ou5SAHd8fIj-gSLGyxPR5q8XraVD-_xlGGOtxpflOUQ="
+).encode()  # Chave para criptografia Fernet
 
 API_VERSION = config("API_VERSION", default="v1", cast=str)  # Versão da API REST
 
-ENABLE_LOGGING_FILE = config("ENABLE_LOGGING_FILE", default=not ENV_DEV, cast=bool)  # Se deve habilitar logging em arquivo
+ENABLE_LOGGING_FILE = config(
+    "ENABLE_LOGGING_FILE", default=not ENV_DEV, cast=bool
+)  # Se deve habilitar logging em arquivo
 LOGGING_FILE_LEVEL = config("LOGGING_FILE_LEVEL", default="INFO", cast=str)  # Nível de logging para arquivo
 
 LOGGING_FILE_HANDLERS = config(
     "LOGGING_FILE_HANDLERS", default="debug,console,critical,info,error,warning,celery", cast=str
-).split(",")  # Handlers de logging disponíveis
+).split(
+    ","
+)  # Handlers de logging disponíveis
 
 # Paths de urls que o back-end deve mapear, todas as outras irão ser redirecionadas para o front
 PATHS_BACKEND = f"{config('PATHS_BACKEND', cast=str, default='')},api,static,admin,login,media,sobre,privacidade,home,{APP_NAME},/".split(
@@ -113,7 +121,9 @@ ENABLE_CSRF = True  # Se deve habilitar proteção CSRF
 
 # Novas configurações adicionadas
 REQUEST_TIMEOUT = config("REQUEST_TIMEOUT", cast=int, default=30)  # Timeout padrão para requisições HTTP
-CHECK_HAS_CHANGED_PASSWORD = config("CHECK_HAS_CHANGED_PASSWORD", default=False, cast=bool)  # Se deve verificar mudança de senha
+CHECK_HAS_CHANGED_PASSWORD = config(
+    "CHECK_HAS_CHANGED_PASSWORD", default=False, cast=bool
+)  # Se deve verificar mudança de senha
 
 # Application definition
 
@@ -254,7 +264,9 @@ try:
 except IndexError:
     has_test_env = False
 
-TEST_ENV = config("TEST_ENV", cast=bool, default="pytest" in sys.argv[0] or has_test_env)  # Se está em ambiente de teste
+TEST_ENV = config(
+    "TEST_ENV", cast=bool, default="pytest" in sys.argv[0] or has_test_env
+)  # Se está em ambiente de teste
 
 if ENV_DEV:  # Configurações para ambiente de desenvolvimento
     SECRET_KEY = config("SECRET_KEY", cast=str, default="{{ secret_key }}")  # Chave secreta para desenvolvimento
@@ -289,7 +301,9 @@ if ENV_DEV:  # Configurações para ambiente de desenvolvimento
         else:  # Para outros bancos (PostgreSQL, MySQL, etc.)
             DATABASES = {"default": config("DATABASE_URL", cast=db_parse)}  # Usa parser padrão
     else:  # Se usa banco local
-        DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": os.path.join(BASE_DIR, "db.sqlite3")}}  # SQLite local
+        DATABASES = {
+            "default": {"ENGINE": "django.db.backends.sqlite3", "NAME": os.path.join(BASE_DIR, "db.sqlite3")}
+        }  # SQLite local
 else:  # Configurações para ambiente de produção/homologação
     ALLOWED_HOSTS = HOSTS  # Lista de hosts permitidos
     SECRET_KEY = config("SECRET_KEY", cast=str, default=get_random_secret_key())  # Chave secreta aleatória
@@ -646,11 +660,17 @@ DEFAULT_AUTHENTICATION_CLASSES = [
 
 if ENABLE_TOKEN:  # Se autenticação por token está habilitada
     INSTALLED_APPS.append("rest_framework_simplejwt")  # Adiciona app JWT
-    DEFAULT_AUTHENTICATION_CLASSES.append("rest_framework_simplejwt.authentication.JWTAuthentication")  # Adiciona autenticação JWT
+    DEFAULT_AUTHENTICATION_CLASSES.append(
+        "rest_framework_simplejwt.authentication.JWTAuthentication"
+    )  # Adiciona autenticação JWT
 
     MIDDLEWARE.append("corsheaders.middleware.CorsMiddleware")  # Adiciona middleware CORS
     INSTALLED_APPS.append("corsheaders")  # Adiciona app CORS
-    CORS_ALLOWED_ORIGINS = ["http://localhost:8080", "https://0.0.0.0:5173", "https://localhost:5173"]  # Origens permitidas para CORS
+    CORS_ALLOWED_ORIGINS = [
+        "http://localhost:8080",
+        "https://0.0.0.0:5173",
+        "https://localhost:5173",
+    ]  # Origens permitidas para CORS
     CORS_ALLOW_ALL_ORIGINS = True  # Permite todas as origens para CORS
     CORS_ALLOW_CREDENTIALS = True  # Permite credenciais no CORS
 
@@ -679,7 +699,9 @@ REST_FRAMEWORK = {
 
 if ENABLE_DRF:  # Se DRF está habilitado
     INSTALLED_APPS.append("drf_standardized_errors")  # Adiciona app para erros padronizados
-    REST_FRAMEWORK["EXCEPTION_HANDLER"] = "drf_base_apps.drf_exception.drf_standardized_handler"  # Handler padronizado de exceções
+    REST_FRAMEWORK["EXCEPTION_HANDLER"] = (
+        "drf_base_apps.drf_exception.drf_standardized_handler"  # Handler padronizado de exceções
+    )
     DRF_STANDARDIZED_ERRORS = {"ENABLE_IN_DEBUG_FOR_UNHANDLED_EXCEPTIONS": True}  # Habilita erros padronizados em debug
 
 # Configurações do JWT

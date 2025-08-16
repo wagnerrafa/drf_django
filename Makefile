@@ -129,7 +129,7 @@ integrity-local:  ## Testa integridade localmente com variáveis de ambiente (si
 	ENV='dev' \
 	LIST_ALLOWED_HOSTS='localhost,127.0.0.1' \
 	APP_NAME='site-example' \
-	USE_BASE_NAME='False' \
+	USE_BASE_NAME='True' \
 	PUBLIC_SWAGGER='True' \
 	PRINT_DEBUG='True' \
 	ENABLE_DRF='True' \
