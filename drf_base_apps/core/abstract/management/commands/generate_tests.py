@@ -240,8 +240,9 @@ class {class_name}(AbstractTest):
         for param in list_params:
             path_params = str(path_params).replace(f"'{param}'", param).replace(f'"{param}"', param)
 
+        params_str = "\n".join(params.values())
         return f"""
-    {'\n'.join(params.values())}
+    {params_str}
 
     def path_parameters(self):\n        return {path_params}"""
 
@@ -289,7 +290,11 @@ class {class_name}(AbstractTest):
             version = re.search(r"/juca/api/v\d+/", path).group(0)
         except AttributeError:
             version = "v1"
-        return f'{"_".join(path.replace('/juca/api/', '').split('{')[0].split('/')[2:])}{version.replace("/juca/api/", "").replace("/", "")}'
+
+        path_clean = path.replace("/juca/api/", "").split("{")[0].split("/")[2:]
+        path_part = "_".join(path_clean)
+        version_clean = version.replace("/juca/api/", "").replace("/", "")
+        return f"{path_part}{version_clean}"
 
     def save_script(self, path, app_name, method, script_content):
         """
