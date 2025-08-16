@@ -101,7 +101,9 @@ LOGGING_FILE_HANDLERS = config(
 ).split(",")
 
 # Paths de urls que o back-end dev mapear, todas as outras irão ser redirecionadas para o front
-PATHS_BACKEND = f"{config('PATHS_BACKEND', cast=str, default='')},api,static,admin,login,media,sobre,privacidade,home,{APP_NAME},/".split(",")
+PATHS_BACKEND = f"{config('PATHS_BACKEND', cast=str, default='')},api,static,admin,login,media,sobre,privacidade,home,{APP_NAME},/".split(
+    ","
+)
 PATHS_BACKEND = [path for path in PATHS_BACKEND if path]
 
 ENABLE_TOKEN = config("ENABLE_TOKEN", default=False, cast=bool)
