@@ -119,7 +119,7 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: test_comunix_benefits
+          POSTGRES_DB: test_site_example
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -167,17 +167,15 @@ jobs:
       - name: Create test environment file
         run: |
           cat > .env << EOF
-          APP_NAME=comunix
+          APP_NAME=site-example
           DEBUG=True
           ENABLE_DRF=True
-          EXTERNAL_DATABASE=False
+          EXTERNAL_DATABASE=True
           ENVIRONMENT=dev
           LIST_ALLOWED_HOSTS=localhost,127.0.0.1
           FERNET_KEY=ou5SAHd8fIj-gSLGyxPR5q8XraVD-_xlGGOtxpflOUQ=
           SECRET_KEY="!z-c8j!j29#24^nv#ll-lz!2n3ib2zglb4+gn%%at(=tn9zlo!"
           DATABASE_URL=sqlite:///test.db
-          RB_API_USE_MOCK=True
-          NAMU_API_USE_MOCK=True
           EOF
 
       - name: Run migrations
@@ -188,11 +186,10 @@ jobs:
           SECRET_KEY: test-secret-key-for-ci
           DEBUG: True
           ENVIRONMENT: dev
+          EXTERNAL_DATABASE: True
           ENV: dev
-          APP_NAME: benefits-back
+          APP_NAME: site-example
           DJANGO_SETTINGS_MODULE: drf_base_config.settings
-          RB_API_USE_MOCK: True
-          NAMU_API_USE_MOCK: True
 
       - name: Create groups
         run: poetry run python manage.py create_groups --settings=drf_base_config.settings
@@ -202,11 +199,10 @@ jobs:
           SECRET_KEY: test-secret-key-for-ci
           DEBUG: True
           ENVIRONMENT: dev
+          EXTERNAL_DATABASE: True
           ENV: dev
-          APP_NAME: benefits-back
+          APP_NAME: site-example
           DJANGO_SETTINGS_MODULE: drf_base_config.settings
-          RB_API_USE_MOCK: True
-          NAMU_API_USE_MOCK: True
 
       - name: Run tests with coverage
         run: poetry run pytest --cov=. --cov-report=xml --cov-report=html --cov-report=term --cache-clear -s
@@ -216,11 +212,10 @@ jobs:
           SECRET_KEY: test-secret-key-for-ci
           DEBUG: True
           ENVIRONMENT: dev
+          EXTERNAL_DATABASE: True
           ENV: dev
-          APP_NAME: benefits-back
+          APP_NAME: site-example
           DJANGO_SETTINGS_MODULE: drf_base_config.settings
-          RB_API_USE_MOCK: True
-          NAMU_API_USE_MOCK: True
 
       - name: Upload coverage reports
         uses: actions/upload-artifact@v4
@@ -301,10 +296,10 @@ jobs:
       - name: Create test environment file
         run: |
           cat > .env << EOF
-          APP_NAME=comunix
+          APP_NAME=site-example
           DEBUG=True
           ENABLE_DRF=True
-          EXTERNAL_DATABASE=False
+          EXTERNAL_DATABASE=True
           ENVIRONMENT=dev
           LIST_ALLOWED_HOSTS=localhost,127.0.0.1
           FERNET_KEY=ou5SAHd8fIj-gSLGyxPR5q8XraVD-_xlGGOtxpflOUQ=
@@ -320,6 +315,7 @@ jobs:
           SECRET_KEY: test-secret-key-for-ci
           DEBUG: True
           ENVIRONMENT: dev
+          EXTERNAL_DATABASE: True
           ENV: dev
-          APP_NAME: benefits-back
+          APP_NAME: site-example
           DJANGO_SETTINGS_MODULE: drf_base_config.settings

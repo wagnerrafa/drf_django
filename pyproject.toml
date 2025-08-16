@@ -1,8 +1,8 @@
 [tool.poetry]
 name = "drf_base_apps"
 version = "0.1.52"
-description = "Comunix Project"
-authors = ["Comunix"]
+description = "Site Example Project"
+authors = ["Site Example"]
 readme = "README.md"
 packages = [
     { include = "drf_base_config" },
@@ -97,13 +97,8 @@ ignore = [
 "migrations/*" = ["DJ001", "DJ003", "DJ006", "DJ008", "RUF012", "D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107"]
 "*/migrations/*" = ["DJ001", "DJ003", "DJ006", "DJ008", "RUF012", "D100", "D101", "D102", "D103", "D104", "D105", "D106", "D107"]
 "apps/shared/management/commands/generate_*.py" = ["S105", "S106"]
-"config/settings.py" = ["F405", "F403", "F401"]
-"apps/settings/test.py" = ["F403"]
-"apps/shared/tests.py" = ["RUF012"]
-"apps/shared/views.py" = ["RUF012"]
-"apps/rb_integration/schemas.py" = ["N815"]
-"apps/rb_integration/mocks.py" = ["N815"]
-"apps/benefits/order/schemas.py" = ["N815"]
+"drf_base_config/settings.py" = ["F405", "F403", "F401"]
+
 
 # Configuração específica do isort para padronizar imports
 [tool.ruff.lint.isort]

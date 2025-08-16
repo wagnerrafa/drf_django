@@ -20,7 +20,7 @@ env:
   ENVIRONMENT: 'dev'
   ENV: 'dev'
   LIST_ALLOWED_HOSTS: 'localhost,127.0.0.1'
-  APP_NAME: 'benefits-back'
+  APP_NAME: '-back'
   USE_BASE_NAME: 'False'
   PUBLIC_SWAGGER: 'True'
   PRINT_DEBUG: 'True'

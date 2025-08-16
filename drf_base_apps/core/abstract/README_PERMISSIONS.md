@@ -1,6 +1,6 @@
 # Sistema de Permissões Baseado em Grupos
 
-Este documento descreve o sistema de permissões baseado em grupos implementado no framework Comunix Django.
+Este documento descreve o sistema de permissões baseado em grupos implementado no framework Site Example Django.
 
 ## Visão Geral
 

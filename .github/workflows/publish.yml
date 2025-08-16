@@ -44,6 +44,6 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        poetry config repositories.github https://github.com/Comunix/django_app
+        poetry config repositories.github https://github.com/wagnerrafa/drf_django
         poetry config http-basic.github ${{ github.actor }} ${{ secrets.GITHUB_TOKEN }}
         poetry publish --repository github 

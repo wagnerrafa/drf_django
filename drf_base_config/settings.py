@@ -207,10 +207,10 @@ DRF_API_LOGGER_SKIP_APP_NAME = []  # Não pular nenhum app
 DRF_API_LOGGER_SKIP_FULL_PATH = [
     "/favicon.ico",
     "/admin/",
-    "/comunix/v1/admin/",
+    f"/{APP_NAME}/v1/admin/",
     "/v1/admin/",
     "/admin/jsi18n/",
-    "/comunix/v1/admin/jsi18n/",
+    f"/{APP_NAME}/v1/admin/jsi18n/",
     "/healthz/livez/",
     "/healthz/readyz/",
     "/healthz/startupz/",
@@ -223,12 +223,12 @@ DRF_API_LOGGER_SKIP_FULL_PATH = [
     "healthz/livez",
     "healthz/readyz",
     "healthz/startupz",
-    "/comunix/healthz/livez/",
-    "/comunix/healthz/readyz/",
-    "/comunix/healthz/startupz/",
-    "/comunix/healthz/livez",
-    "/comunix/healthz/readyz",
-    "/comunix/healthz/startupz",
+    f"/{APP_NAME}/healthz/livez/",
+    f"/{APP_NAME}/healthz/readyz/",
+    f"/{APP_NAME}/healthz/startupz/",
+    f"/{APP_NAME}/healthz/livez",
+    f"/{APP_NAME}/healthz/readyz",
+    f"/{APP_NAME}/healthz/startupz",
 ]  # Pular caminhos específicos
 DRF_API_LOGGER_SKIP_IP = []  # Não pular nenhum IP
 DRF_API_LOGGER_SKIP_USER = []  # Não pular nenhum usuário
@@ -622,7 +622,7 @@ if USE_BASE_NAME:
     LOGOUT_URL = f"{APP_NAME}/logout/"
 else:
     FORCE_SCRIPT_NAME = f"/{APP_NAME}/"
-    API_BASE_PATH = "/benefits/"  # Subpath base para todas as chamadas da API
+    API_BASE_PATH = f"/{APP_NAME}/"  # Subpath base para todas as chamadas da API
     BASE_URL = f"{API_VERSION}/"  # Current version
     BASE_API_URL = f"api/{API_VERSION}/"  # Current version
     STATIC_URL = f"{STATIC_NAME}/"
@@ -767,11 +767,6 @@ else:
                 "BACKEND": "django.core.cache.backends.dummy.DummyCache",
             }
         }
-
-NAMU_GROUP_NAME = "NAMU"
-BENEFITS_GROUP_NAME = "BENEFITS"
-TICKETS_GROUP_NAME = "TICKETS"
-POINT_GROUP_NAME = "POINT"
 
 # Custom Test Runner
 TEST_RUNNER = "drf_base_apps.test_runner.CustomTestRunner"

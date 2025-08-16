@@ -128,7 +128,7 @@ integrity-local:  ## Testa integridade localmente com variáveis de ambiente (si
 	ENVIRONMENT='dev' \
 	ENV='dev' \
 	LIST_ALLOWED_HOSTS='localhost,127.0.0.1' \
-	APP_NAME='benefits-back' \
+	APP_NAME='site-example' \
 	USE_BASE_NAME='False' \
 	PUBLIC_SWAGGER='True' \
 	PRINT_DEBUG='True' \
@@ -152,35 +152,6 @@ integrity-local:  ## Testa integridade localmente com variáveis de ambiente (si
 	USER_DEV='dev_user' \
 	USER_ADMIN_DEV='dev_admin' \
 	FERNET_KEY='ou5SAHd8fIj-gSLGyxPR5q8XraVD-_xlGGOtxpflOUQ=' \
-	API_VERSION='v1' \
-	SQL_DRIVER_OPTIONS='' \
-	LOGGING_FORMAT_SIMPLE='[%(levelname)s] %(asctime)s - %(name)s - %(message)s' \
-	LOGGING_FORMAT_VERBOSE='[%(levelname)s] %(asctime)s - %(name)s - %(funcName)s:%(lineno)d - %(message)s' \
-	GET_VENV='True' \
-	STATIC_FILES='' \
-	DEFAULT_PERMISSIONS_PATH='' \
-	AWS_ACCESS_KEY_ID='' \
-	AWS_SECRET_ACCESS_KEY='' \
-	AWS_STORAGE_BUCKET_NAME='' \
-	AWS_S3_REGION_NAME='us-east-1' \
-	AWS_SES_REGION_NAME='us-east-1' \
-	REDIS_URL='redis://127.0.0.1:6379/8' \
-	CELERY_BROKER_POOL_LIMIT='1' \
-	CELERY_BROKER_CONNECTION_TIMEOUT='30.0' \
-	SINGLE_QUEUE_CONCURRENCY='1' \
-	CELERY_EVENT_QUEUE_TTL='5.0' \
-	AWS_S3_ENDPOINT_URL='' \
-	AWS_DEFAULT_ACL='public-read' \
-	AWS_S3_USE_SSL='False' \
-	RB_API_USE_MOCK='True' \
-	NAMU_API_USE_MOCK='True' \
-	DEFAULT_THEME_COLOR='#E0E621' \
-	EXPO_PUSH_API_URL='https://exp.host/--/api/v2/push/send' \
-	NAMU_ENABLED='True' \
-	NAMU_URL='https://webapp-api.namu.com.br/login' \
-	NAMU_API_KEY='teste' \
-	EXPO_PUSH_TOKEN='nqNWwMDaOu8lt9r4_dDTGafeOLITQCpuJGqbVjck' \
-	EXPO_PUSH_APP_ID='@comunix/benefits-app' \
 	poetry run python manage.py check --settings=drf_base_config.settings
 	@echo "✅ Verificação básica do Django concluída!"
 	@echo "Executando verificações de código..."
