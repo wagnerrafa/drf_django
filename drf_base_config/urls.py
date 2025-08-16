@@ -44,7 +44,7 @@ from drf_base_config.settings import (
     PUBLIC_SWAGGER,
     STATIC_URL,
 )
-from drf_base_config.views import CustomTemplateView, frontend_index
+from drf_base_config.views import CustomTemplateView, frontend_index, home, privacidade, sobre_base_django
 
 permission = permissions.AllowAny if ENV_DEV else permissions.IsAdminUser
 
@@ -147,7 +147,12 @@ urls_docs = [
 if ENV_DEV:
     urlpatterns += urls_docs
 
-urlpatterns.append(path(f"{BASE_URL}admin/", admin.site.urls, name="admin"))
-
 if ENABLE_LOGGING_FILE:
     urlpatterns.append(path(f"{BASE_URL}logs_admin/", include("drf_base_apps.custom_log_viewer.urls")))
+
+# Páginas estáticas
+urlpatterns.append(path(f"{BASE_URL}sobre/", sobre_base_django, name="sobre_base_django"))
+urlpatterns.append(path(f"{BASE_URL}privacidade/", privacidade, name="privacidade"))
+urlpatterns.append(path(f"{BASE_URL}home/", home, name="home"))
+urlpatterns.append(path(f"{APP_NAME}/", home, name="default-home"))
+urlpatterns.append(path(f"{BASE_URL}admin/", admin.site.urls, name="admin"))
