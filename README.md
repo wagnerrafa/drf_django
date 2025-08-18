@@ -387,7 +387,7 @@ Abre uma interface interativa no terminal para gerenciar grupos e permissões, s
    - Voltar ao menu principal
 
 4. **Configurar Permissões:**
-   - Selecionar um grupo (RH, CLB, INTRA, INTEGRATOR)
+   - Selecionar um grupo (USER, ADMIN)
    - Selecionar um app (lista de apps disponíveis)
    - Configurar permissões CRUD (Create, Read, Update, Delete)
    - Opção para atualizar o arquivo de permissões padrão
@@ -438,6 +438,93 @@ As permissões são definidas em uma estrutura JSON que permite configurar permi
     }
 }
 ```
+
+# Geração de Novos Projetos
+
+## Comando generate_project_config
+
+O comando `generate_project_config` permite criar novos projetos Django baseados no drf_base_apps, gerando automaticamente todos os arquivos de configuração necessários.
+
+### Como Usar
+
+```bash
+python manage.py generate_project_config --project-name=NOME_DO_PROJETO [--output-dir=DIRETORIO] [--force]
+```
+
+**Parâmetros:**
+- `--project-name`: (Obrigatório) Nome do projeto a ser criado
+- `--output-dir`: (Opcional) Diretório onde o projeto será criado (padrão: diretório atual)
+- `--force`: (Opcional) Sobrescreve arquivos existentes se fornecida
+
+**Exemplos de uso:**
+
+1. Criar projeto no diretório atual:
+   ```bash
+   python manage.py generate_project_config --project-name=meu_projeto
+   ```
+
+2. Criar projeto em diretório específico:
+   ```bash
+   python manage.py generate_project_config --project-name=meu_projeto --output-dir=/caminho/para/projetos
+   ```
+
+3. Sobrescrever projeto existente:
+   ```bash
+   python manage.py generate_project_config --project-name=meu_projeto --force
+   ```
+
+### Estrutura Gerada
+
+O comando gera a seguinte estrutura de arquivos:
+
+```
+meu_projeto/
+├── __init__.py          # Arquivo de inicialização Python
+├── settings.py          # Configurações do Django baseadas no drf_base_apps
+├── urls.py             # Configuração de URLs principal
+├── wsgi.py             # Configuração WSGI para produção
+└── asgi.py             # Configuração ASGI para async
+```
+
+### Arquivos de Configuração
+
+- **settings.py**: Configurações Django pré-configuradas com drf_base_apps
+- **urls.py**: Estrutura de URLs base com suporte a API e admin
+- **wsgi.py**: Configuração WSGI para servidores web tradicionais
+- **asgi.py**: Configuração ASGI para servidores async modernos
+
+### Após a Geração
+
+1. **Navegue para o diretório do projeto:**
+   ```bash
+   cd meu_projeto
+   ```
+
+2. **Instale as dependências com Poetry:**
+   ```bash
+   poetry install
+   ```
+
+3. **Configure as variáveis de ambiente:**
+   ```bash
+   cp .env.example .env
+   # Edite o arquivo .env com suas configurações
+   ```
+
+4. **Execute as migrações:**
+   ```bash
+   poetry run python manage.py migrate
+   ```
+
+5. **Crie um superusuário:**
+   ```bash
+   poetry run python manage.py createsuperuser
+   ```
+
+6. **Execute o servidor:**
+   ```bash
+   poetry run python manage.py runserver
+   ```
 
 # Configuração do urls.py
 
