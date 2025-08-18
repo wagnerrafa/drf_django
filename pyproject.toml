@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "drf_base_apps"
-version = "0.1.52"
+version = "0.2.0"
 description = "Site Example Project"
 authors = ["Site Example"]
 readme = "README.md"

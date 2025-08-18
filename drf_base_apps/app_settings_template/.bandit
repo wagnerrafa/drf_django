@@ -1,0 +1,3 @@
+[bandit]
+exclude_dirs = venv,.venv,tests,migrations
+skips = B101,B601,B106

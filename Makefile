@@ -20,6 +20,9 @@ makemigrations:  ## Cria novas migrações com base nos models
 startapp:  ## Cria uma nova app Django usando o template do drf_base_apps (uso: make startapp name=order)
 	poetry run python manage.py startapp $(name) --template=$$(poetry run python -c "import drf_base_apps, sys; from pathlib import Path; print(Path(drf_base_apps.__file__).parent / 'app_template')")
 
+generate-project:  ## Cria um novo projeto Django baseado no drf_base_apps (uso: make generate-project name=meu_projeto)
+	poetry run python manage.py generate_project_config --project-name=$(name)
+
 createsuperuser:  ## Cria um superusuário administrador
 	poetry run python manage.py createsuperuser
 
